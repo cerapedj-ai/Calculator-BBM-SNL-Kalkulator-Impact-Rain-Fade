@@ -4,15 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SNL Aceh | Kalkulator BBM & Traffic</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -46,350 +43,232 @@
         }
     </script>
     <style>
-        /* Custom Scrollbar ala Grafana */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
-            border-radius: 4px;
-        }
-        .dark ::-webkit-scrollbar-track {
-            background: #111217;
-        }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #2c3235;
-        }
-        .dark ::-webkit-scrollbar-thumb:hover {
-            background: #3e454a;
-        }
-        
-        /* Menghilangkan panah default pada input number */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
-        }
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-track { background: #111217; }
+        .dark ::-webkit-scrollbar-thumb { background: #2c3235; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #3e454a; }
 
-        /* Animasi perpindahan tab */
-        .tab-panel {
-            animation: fadeIn 0.2s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-grafana-bg text-slate-800 dark:text-grafana-text font-sans min-h-screen antialiased transition-colors duration-200 selection:bg-grafana-blue selection:text-white flex flex-col">
+<body class="bg-slate-100 dark:bg-grafana-bg text-slate-800 dark:text-grafana-text font-sans min-h-screen antialiased transition-colors duration-200 selection:bg-grafana-blue selection:text-white">
 
-    <!-- Container Utama -->
-    <div class="max-w-5xl w-full mx-auto px-4 py-5 sm:py-7 flex-1 flex flex-col">
-        
-        <!-- Header Dashboard Terpadu -->
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Header -->
         <header class="flex flex-col gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-grafana-border">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <!-- Branding -->
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-snl-blue to-snl-red flex items-center justify-center text-white shadow-md shrink-0">
-                        <i class="fas fa-satellite-dish text-lg"></i>
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-snl-blue to-snl-red flex items-center justify-center text-white shrink-0 shadow-sm">
+                        <i id="headerIcon" class="fas fa-satellite-dish text-lg"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
                                 SNL <span class="text-snl-red">ACEH</span>
                             </h1>
-                            <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-200 dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border text-slate-600 dark:text-grafana-muted">
-                                Utility Dashboard
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border text-slate-700 dark:text-grafana-muted">
+                                Kalkulator BBM &amp; Traffic
                             </span>
                         </div>
                         <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-grafana-muted">
-                            Monitoring Penurunan Traffic Antena Satelit
+                            Kalkulator Rain Fade Traffic &amp; BBM Genset
                         </p>
                     </div>
                 </div>
-                
-                <!-- Status Badge (Rain Fade) & Toggle Tema -->
-                <div class="flex items-center gap-2.5 self-start sm:self-auto">
+
+                <!-- Controls: Theme + Status -->
+                <div class="flex items-center gap-3 self-start sm:self-auto">
                     <button
                         type="button"
                         id="themeToggle"
                         onclick="toggleTheme()"
-                        title="Ganti Tema Terang / Gelap"
                         class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border text-slate-700 dark:text-grafana-text hover:bg-slate-50 dark:hover:bg-grafana-panelHover transition-colors shadow-sm cursor-pointer"
                     >
-                        <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-                        </svg>
-                        <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
+                        <i id="themeIcon" class="fas fa-sun text-amber-400"></i>
                         <span id="themeLabel">Terang</span>
                     </button>
 
-                    <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-grafana-red border border-rose-500/30">
-                        <span id="statusDot" class="w-2 h-2 rounded-full bg-rose-500 dark:bg-grafana-red animate-pulse"></span>
-                        <span id="statusText">Impact Tinggi</span>
+                    <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-grafana-panelHover text-slate-600 dark:text-grafana-muted border border-slate-300 dark:border-grafana-border">
+                        <span id="statusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        <span id="statusText">Menunggu Input</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Navigasi Tab Switcher -->
-            <nav class="flex p-1 rounded-xl bg-slate-200/80 dark:bg-grafana-panel border border-slate-300/70 dark:border-grafana-border w-full sm:w-fit gap-1" role="tablist">
+            <!-- Tab Navigation -->
+            <nav class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border w-fit" role="tablist">
                 <button
                     type="button"
-                    id="tabBtnRain"
-                    onclick="switchTab('rain')"
+                    id="tabRainfade"
                     role="tab"
                     aria-selected="true"
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white dark:bg-grafana-bg text-slate-900 dark:text-white shadow-sm border border-slate-200 dark:border-grafana-border"
+                    onclick="switchTab('rainfade')"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-grafana-panelHover text-slate-900 dark:text-white shadow-sm cursor-pointer"
                 >
-                    <i class="fas fa-cloud-showers-heavy text-grafana-orange"></i>
+                    <i class="fas fa-cloud-rain text-grafana-orange"></i>
                     <span>Impact Rain Fade</span>
                 </button>
                 <button
                     type="button"
-                    id="tabBtnFuel"
-                    onclick="switchTab('fuel')"
+                    id="tabFuel"
                     role="tab"
                     aria-selected="false"
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 dark:text-grafana-muted hover:text-slate-900 dark:hover:text-white border border-transparent"
+                    onclick="switchTab('fuel')"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-grafana-muted hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
-                    <i class="fas fa-gas-pump text-snl-blue dark:text-blue-400"></i>
+                    <i class="fas fa-gas-pump text-grafana-blue"></i>
                     <span>FuelCalc Pro</span>
                 </button>
             </nav>
         </header>
 
-        <!-- ==================== TAB 1: IMPACT RAIN FADE ==================== -->
-        <section id="tabPanelRain" class="tab-panel">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                
-                <!-- Kolom Kiri: Panel Input -->
-                <div class="lg:col-span-5 flex flex-col gap-5">
-                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 shadow-sm dark:shadow-lg transition-colors">
-                        <div class="flex items-center justify-between mb-4">
-                            <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                                <span class="w-1.5 h-4 bg-grafana-blue rounded-full"></span>
-                                Parameter Traffic
-                            </h2>
-                            <span class="text-[11px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Real-time</span>
-                        </div>
+        <!-- TAB 1: IMPACT RAIN FADE -->
+        <section id="panelRainfade" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-grafana-blue rounded-full"></span>
+                            Parameter Traffic
+                        </h2>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Real-time</span>
+                    </div>
 
-                        <div class="space-y-4">
-                            <!-- Input Sebelum Hujan -->
-                            <div>
-                                <label for="valBefore" class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-1.5">
-                                    Sebelum Hujan <span class="text-slate-400 dark:text-grafana-text/60">(Baseline / Normal)</span>
-                                </label>
-                                <div class="flex rounded-lg overflow-hidden border border-slate-300 dark:border-grafana-border focus-within:border-grafana-green focus-within:ring-1 focus-within:ring-grafana-green bg-slate-50 dark:bg-grafana-bg transition-colors">
-                                    <input 
-                                        type="number" 
-                                        id="valBefore" 
-                                        step="any" 
-                                        min="0"
-                                        value="1" 
-                                        placeholder="0"
-                                        class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 dark:text-white font-mono text-base focus:outline-none"
-                                    >
-                                    <select 
-                                        id="unitBefore" 
-                                        class="bg-slate-200/70 dark:bg-grafana-panelHover text-emerald-700 dark:text-grafana-green font-mono text-sm font-semibold px-3 py-2.5 border-l border-slate-300 dark:border-grafana-border focus:outline-none cursor-pointer"
-                                    >
-                                        <option value="Gbps" selected>Gb/s</option>
-                                        <option value="Mbps">Mb/s</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <!-- Input Saat Hujan -->
-                            <div>
-                                <label for="valDuring" class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-1.5">
-                                    Saat Hujan <span class="text-slate-400 dark:text-grafana-text/60">(Degraded / Peak Rain)</span>
-                                </label>
-                                <div class="flex rounded-lg overflow-hidden border border-slate-300 dark:border-grafana-border focus-within:border-grafana-orange focus-within:ring-1 focus-within:ring-grafana-orange bg-slate-50 dark:bg-grafana-bg transition-colors">
-                                    <input 
-                                        type="number" 
-                                        id="valDuring" 
-                                        step="any" 
-                                        min="0"
-                                        value="589" 
-                                        placeholder="0"
-                                        class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 dark:text-white font-mono text-base focus:outline-none"
-                                    >
-                                    <select 
-                                        id="unitDuring" 
-                                        class="bg-slate-200/70 dark:bg-grafana-panelHover text-orange-600 dark:text-grafana-orange font-mono text-sm font-semibold px-3 py-2.5 border-l border-slate-300 dark:border-grafana-border focus:outline-none cursor-pointer"
-                                    >
-                                        <option value="Gbps">Gb/s</option>
-                                        <option value="Mbps" selected>Mb/s</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <!-- Pilihan Standar Konversi -->
-                            <div class="pt-2 border-t border-slate-200 dark:border-grafana-border/60">
-                                <label class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-2">Standar Konversi Satuan</label>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <button 
-                                        type="button" 
-                                        id="btnDecimal"
-                                        onclick="setConversion(1000)"
-                                        class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer"
-                                    >
-                                        <span class="font-semibold">Desimal Jaringan</span>
-                                        <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.000 Mb/s</span>
-                                    </button>
-                                    <button 
-                                        type="button" 
-                                        id="btnBinary"
-                                        onclick="setConversion(1024)"
-                                        class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted cursor-pointer"
-                                    >
-                                        <span class="font-semibold">Biner</span>
-                                        <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.024 Mb/s</span>
-                                    </button>
-                                </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="valBefore" class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-1.5">
+                                Sebelum Hujan <span class="text-slate-400">(Baseline / Normal)</span>
+                            </label>
+                            <div class="flex rounded-lg overflow-hidden border border-slate-300 dark:border-grafana-border focus-within:border-grafana-green bg-slate-50 dark:bg-grafana-bg">
+                                <input type="number" id="valBefore" step="any" min="0" placeholder="0" class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 dark:text-white font-mono text-base focus:outline-none">
+                                <select id="unitBefore" class="bg-slate-200/70 dark:bg-grafana-panelHover text-emerald-700 dark:text-grafana-green font-mono text-sm font-semibold px-3 py-2.5 border-l border-slate-300 dark:border-grafana-border focus:outline-none cursor-pointer">
+                                    <option value="Gbps" selected>Gb/s</option>
+                                    <option value="Mbps">Mb/s</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- Tombol Aksi -->
-                        <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-grafana-border">
-                            <button 
-                                type="button" 
-                                onclick="resetCalculator()"
-                                class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text transition-colors active:scale-[0.98] cursor-pointer"
-                            >
-                                <i class="fas fa-rotate-left text-xs"></i>
-                                Reset
-                            </button>
-                            <button 
-                                type="button" 
-                                onclick="copyReport()"
-                                class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-blue hover:bg-blue-500 text-sm font-semibold text-white transition-colors shadow-sm active:scale-[0.98] cursor-pointer"
-                            >
-                                <i class="fas fa-copy text-xs"></i>
-                                Salin Laporan
-                            </button>
+                        <div>
+                            <label for="valDuring" class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-1.5">
+                                Saat Hujan <span class="text-slate-400">(Degraded / Peak Rain)</span>
+                            </label>
+                            <div class="flex rounded-lg overflow-hidden border border-slate-300 dark:border-grafana-border focus-within:border-grafana-orange bg-slate-50 dark:bg-grafana-bg">
+                                <input type="number" id="valDuring" step="any" min="0" placeholder="0" class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 dark:text-white font-mono text-base focus:outline-none">
+                                <select id="unitDuring" class="bg-slate-200/70 dark:bg-grafana-panelHover text-orange-600 dark:text-grafana-orange font-mono text-sm font-semibold px-3 py-2.5 border-l border-slate-300 dark:border-grafana-border focus:outline-none cursor-pointer">
+                                    <option value="Gbps">Gb/s</option>
+                                    <option value="Mbps" selected>Mb/s</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 dark:border-grafana-border/60">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-2">Standar Konversi Satuan</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="btnDecimal" onclick="setConversion(1000)" class="px-3 py-2 rounded-lg text-xs font-medium border text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer">
+                                    <span class="font-semibold">Desimal Jaringan</span>
+                                    <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.000 Mb/s</span>
+                                </button>
+                                <button type="button" id="btnBinary" onclick="setConversion(1024)" class="px-3 py-2 rounded-lg text-xs font-medium border text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted cursor-pointer">
+                                    <span class="font-semibold">Biner</span>
+                                    <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.024 Mb/s</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Panel Info Rumus -->
-                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 text-xs text-slate-500 dark:text-grafana-muted shadow-sm dark:shadow-none transition-colors">
-                        <div class="font-semibold text-slate-800 dark:text-grafana-text mb-1 flex items-center gap-1.5">
-                            <i class="fas fa-circle-info text-grafana-blue"></i>
-                            Rumus Perhitungan:
+                    <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-grafana-border">
+                        <button type="button" onclick="resetRainfade()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text cursor-pointer">
+                            <i class="fas fa-rotate-left"></i> Reset
+                        </button>
+                        <button type="button" onclick="copyRainfadeReport()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-blue hover:bg-blue-500 text-sm font-semibold text-white cursor-pointer">
+                            <i class="fas fa-copy"></i> Salin Laporan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 text-xs text-slate-500 dark:text-grafana-muted">
+                    <div class="font-semibold text-slate-800 dark:text-grafana-text mb-1">Rumus Perhitungan:</div>
+                    <div class="font-mono bg-slate-100 dark:bg-grafana-bg p-2.5 rounded-lg border border-slate-200 dark:border-grafana-border/70 text-[11px] text-center">
+                        Impact (%) = ((Sebelum - Saat Hujan) / Sebelum) × 100%
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2 bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 relative overflow-hidden">
+                        <div id="impactAccent" class="absolute top-0 left-0 right-0 h-1 bg-slate-400"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Persentase Impact</span>
+                            <span id="conversionLabel" class="text-[10px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Basis 1000</span>
                         </div>
-                        <div class="font-mono bg-slate-100 dark:bg-grafana-bg p-2.5 rounded-lg border border-slate-200 dark:border-grafana-border/70 text-[11px] text-center text-slate-700 dark:text-grafana-text/90">
-                            Impact (%) = ((Sebelum - Saat Hujan) / Sebelum) × 100%
+                        <div class="my-3">
+                            <span id="resImpact" class="text-5xl sm:text-6xl font-mono font-bold text-slate-400 tracking-tight">0%</span>
+                        </div>
+                        <p id="resMessage" class="text-xs text-slate-500 dark:text-grafana-muted">
+                            Masukkan nilai Sebelum Hujan dan Saat Hujan untuk menghitung impact.
+                        </p>
+                    </div>
+
+                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-grafana-green"></div>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Traffic Bertahan</span>
+                        <div class="my-3">
+                            <span id="resRemaining" class="text-3xl sm:text-4xl font-mono font-bold text-emerald-600 dark:text-grafana-green tracking-tight">0%</span>
+                        </div>
+                        <span class="text-xs text-slate-500 dark:text-grafana-muted">Sisa kapasitas aktif</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4">
+                        <span class="text-xs font-medium text-slate-500 dark:text-grafana-muted block mb-1">Kapasitas Hilang (Mb/s)</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="resDropMbps" class="text-xl sm:text-2xl font-mono font-bold text-orange-600 dark:text-grafana-orange">0</span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Mb/s</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4">
+                        <span class="text-xs font-medium text-slate-500 dark:text-grafana-muted block mb-1">Kapasitas Hilang (Gb/s)</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="resDropGbps" class="text-xl sm:text-2xl font-mono font-bold text-orange-600 dark:text-grafana-orange">0</span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Gb/s</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Panel Hasil & Visualisasi -->
-                <div class="lg:col-span-7 flex flex-col gap-5">
-                    
-                    <!-- Kartu KPI Utama -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="sm:col-span-2 bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex flex-col justify-between relative overflow-hidden shadow-sm dark:shadow-none transition-colors">
-                            <div id="impactAccent" class="absolute top-0 left-0 right-0 h-1 bg-grafana-red"></div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Persentase Impact (Penurunan)</span>
-                                <span id="conversionLabel" class="text-[10px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Basis 1000</span>
-                            </div>
-                            <div class="my-3 flex items-baseline gap-2">
-                                <span id="resImpact" class="text-5xl sm:text-6xl font-mono font-bold text-rose-600 dark:text-grafana-red tracking-tight">41,10%</span>
-                            </div>
-                            <p id="resMessage" class="text-xs text-slate-500 dark:text-grafana-muted">
-                                Traffic mengalami degradasi signifikan saat hujan dibanding baseline.
-                            </p>
-                        </div>
-
-                        <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex flex-col justify-between relative overflow-hidden shadow-sm dark:shadow-none transition-colors">
-                            <div class="absolute top-0 left-0 right-0 h-1 bg-grafana-green"></div>
-                            <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Traffic Bertahan</span>
-                            <div class="my-3">
-                                <span id="resRemaining" class="text-3xl sm:text-4xl font-mono font-bold text-emerald-600 dark:text-grafana-green tracking-tight">58,90%</span>
-                            </div>
-                            <span class="text-xs text-slate-500 dark:text-grafana-muted">Sisa kapasitas aktif</span>
-                        </div>
+                <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex-1 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">Perbandingan Traffic</h2>
+                        <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Skala Relatif</span>
                     </div>
 
-                    <!-- Panel Detail Kapasitas Hilang (Drop) -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 shadow-sm dark:shadow-none transition-colors">
-                            <span class="text-xs font-medium text-slate-500 dark:text-grafana-muted block mb-1">Kapasitas Hilang (Mb/s)</span>
-                            <div class="flex items-baseline gap-1.5">
-                                <span id="resDropMbps" class="text-xl sm:text-2xl font-mono font-bold text-orange-600 dark:text-grafana-orange">411</span>
-                                <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Mb/s</span>
+                    <div class="space-y-5 my-auto">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="font-medium text-slate-800 dark:text-white">Sebelum Hujan (Baseline)</span>
+                                <span id="barBeforeLabel" class="font-mono text-emerald-700 dark:text-grafana-green font-semibold">0 Mb/s (0%)</span>
                             </div>
-                        </div>
-                        <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 shadow-sm dark:shadow-none transition-colors">
-                            <span class="text-xs font-medium text-slate-500 dark:text-grafana-muted block mb-1">Kapasitas Hilang (Gb/s)</span>
-                            <div class="flex items-baseline gap-1.5">
-                                <span id="resDropGbps" class="text-xl sm:text-2xl font-mono font-bold text-orange-600 dark:text-grafana-orange">0,411</span>
-                                <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Gb/s</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Panel Visualisasi Grafik Batang Perbandingan -->
-                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex-1 flex flex-col justify-between shadow-sm dark:shadow-none transition-colors">
-                        <div class="flex items-center justify-between mb-4">
-                            <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                                <span class="w-1.5 h-4 bg-grafana-orange rounded-full"></span>
-                                Perbandingan Traffic
-                            </h2>
-                            <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Skala Relatif</span>
-                        </div>
-
-                        <div class="space-y-5 my-auto">
-                            <div>
-                                <div class="flex justify-between text-xs mb-1.5">
-                                    <span class="font-medium text-slate-800 dark:text-white flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-sm bg-grafana-green"></span>
-                                        Sebelum Hujan (Baseline)
-                                    </span>
-                                    <span id="barBeforeLabel" class="font-mono text-emerald-700 dark:text-grafana-green font-semibold">1.000 Mb/s (100%)</span>
-                                </div>
-                                <div class="w-full h-7 bg-slate-100 dark:bg-grafana-bg rounded-md overflow-hidden border border-slate-200 dark:border-grafana-border p-0.5">
-                                    <div id="barBefore" class="h-full bg-gradient-to-r from-emerald-600 to-grafana-green rounded-sm transition-all duration-300" style="width: 100%;"></div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between text-xs mb-1.5">
-                                    <span class="font-medium text-slate-800 dark:text-white flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-sm bg-grafana-orange"></span>
-                                        Saat Hujan (Tersisa)
-                                    </span>
-                                    <span id="barDuringLabel" class="font-mono text-orange-600 dark:text-grafana-orange font-semibold">589 Mb/s (58,90%)</span>
-                                </div>
-                                <div class="w-full h-7 bg-slate-100 dark:bg-grafana-bg rounded-md overflow-hidden border border-slate-200 dark:border-grafana-border p-0.5 flex">
-                                    <div id="barDuring" class="h-full bg-gradient-to-r from-orange-600 to-grafana-orange rounded-l-sm transition-all duration-300" style="width: 58.9%;"></div>
-                                    <div id="barDropOverlay" class="h-full bg-grafana-red/20 border-l border-grafana-red/60 transition-all duration-300 flex items-center justify-center overflow-hidden" style="width: 41.1%;">
-                                        <span id="barDropText" class="text-[10px] font-mono font-bold text-grafana-red whitespace-nowrap px-1">-41,10%</span>
-                                    </div>
-                                </div>
+                            <div class="w-full h-7 bg-slate-100 dark:bg-grafana-bg rounded-md overflow-hidden border border-slate-200 dark:border-grafana-border p-0.5">
+                                <div id="barBefore" class="h-full bg-gradient-to-r from-emerald-600 to-grafana-green rounded-sm transition-all duration-300" style="width: 0%;"></div>
                             </div>
                         </div>
 
-                        <div class="mt-5 pt-3 border-t border-slate-200 dark:border-grafana-border/60 flex flex-wrap gap-4 text-[11px] text-slate-500 dark:text-grafana-muted">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-sm bg-grafana-green"></span> Normal
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="font-medium text-slate-800 dark:text-white">Saat Hujan (Tersisa)</span>
+                                <span id="barDuringLabel" class="font-mono text-orange-600 dark:text-grafana-orange font-semibold">0 Mb/s (0%)</span>
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-sm bg-grafana-orange"></span> Bertahan
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-sm bg-grafana-red/30 border border-grafana-red/60"></span> Kapasitas Hilang (Drop)
+                            <div class="w-full h-7 bg-slate-100 dark:bg-grafana-bg rounded-md overflow-hidden border border-slate-200 dark:border-grafana-border p-0.5 flex">
+                                <div id="barDuring" class="h-full bg-gradient-to-r from-orange-600 to-grafana-orange rounded-l-sm transition-all duration-300" style="width: 0%;"></div>
+                                <div id="barDropOverlay" class="h-full bg-grafana-red/20 border-l border-grafana-red/60 transition-all duration-300 flex items-center justify-center overflow-hidden" style="width: 0%;">
+                                    <span id="barDropText" class="text-[10px] font-mono font-bold text-grafana-red whitespace-nowrap px-1"></span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -397,27 +276,21 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 2: FUELCALC PRO ==================== -->
-        <section id="tabPanelFuel" class="tab-panel hidden">
-            <div class="max-w-lg mx-auto bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-2xl p-6 sm:p-7 shadow-sm dark:shadow-lg relative overflow-hidden transition-colors">
-                <!-- Garis aksen SNL Aceh -->
-                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-snl-blue to-snl-red"></div>
-
-                <div class="flex items-center justify-center gap-2.5 mb-6 pt-1">
-                    <div class="w-9 h-9 rounded-lg bg-snl-blue/15 text-snl-blue dark:text-blue-400 flex items-center justify-center">
-                        <i class="fas fa-gas-pump text-lg"></i>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-snl-blue dark:text-blue-400 tracking-tight">FuelCalc Pro</h2>
+        <!-- TAB 2: FUELCALC PRO -->
+        <section id="panelFuel" class="hidden max-w-xl mx-auto">
+            <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-snl-blue dark:text-grafana-blue flex items-center gap-2">
+                        <i class="fas fa-gas-pump"></i> FuelCalc Pro
+                    </h2>
+                    <button type="button" onclick="resetFuel()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border hover:bg-slate-200 dark:hover:bg-grafana-panelHover cursor-pointer">
+                        <i class="fas fa-rotate-left mr-1"></i> Reset
+                    </button>
                 </div>
 
-                <!-- Pilihan Unit Genset -->
                 <div class="mb-4">
-                    <label for="gensetType" class="block text-xs font-semibold text-slate-600 dark:text-grafana-muted mb-1.5">Unit Genset</label>
-                    <select 
-                        id="gensetType" 
-                        onchange="updateSpecs()"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-grafana-border bg-slate-50 dark:bg-grafana-bg text-slate-900 dark:text-white text-sm focus:outline-none focus:border-snl-blue focus:ring-1 focus:ring-snl-blue transition-colors cursor-pointer"
-                    >
+                    <label for="gensetType" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-grafana-muted mb-1.5">Unit Genset</label>
+                    <select id="gensetType" onchange="updateSpecs()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border text-sm focus:outline-none">
                         <option value="default">Pilih Kapasitas...</option>
                         <option value="cummins300">Cummins (300 kVA)</option>
                         <option value="previous">Cummins (350 kVA)</option>
@@ -427,212 +300,84 @@
                     </select>
                 </div>
 
-                <!-- Specs Chip -->
-                <div id="gensetSpecs" class="hidden mb-4 p-3 rounded-xl text-xs font-medium bg-snl-blue/10 dark:bg-blue-500/10 text-snl-blue dark:text-blue-300 border border-dashed border-snl-blue dark:border-blue-400/60"></div>
+                <div id="gensetSpecs" class="hidden mb-4 p-3 rounded-xl bg-snl-blue/10 text-snl-blue dark:text-grafana-blue border border-dashed border-snl-blue/50 text-xs font-mono"></div>
 
-                <!-- Total Stok BBM -->
                 <div class="mb-5">
-                    <label for="totalFuel" class="block text-xs font-semibold text-slate-600 dark:text-grafana-muted mb-1.5">Total Stok BBM (Liter)</label>
-                    <input 
-                        type="number" 
-                        id="totalFuel" 
-                        placeholder="Contoh: 1000" 
-                        min="0" 
-                        step="any"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-grafana-border bg-slate-50 dark:bg-grafana-bg text-slate-900 dark:text-white font-mono text-base focus:outline-none focus:border-snl-blue focus:ring-1 focus:ring-snl-blue transition-colors"
-                    >
+                    <label for="totalFuel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-grafana-muted mb-1.5">Total Stok BBM (Liter)</label>
+                    <input type="number" id="totalFuel" placeholder="Contoh: 1000" min="0" step="any" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border font-mono text-sm focus:outline-none">
                 </div>
 
-                <!-- Tombol Mode: PLN OFF / WARMING -->
                 <div class="grid grid-cols-2 gap-3 mb-5">
-                    <button 
-                        type="button" 
-                        id="plnBtn" 
-                        onclick="toggleSection('pln')"
-                        class="py-3.5 px-3 rounded-xl border border-slate-300 dark:border-grafana-border bg-slate-50 dark:bg-grafana-bg text-slate-700 dark:text-grafana-text font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition-all cursor-pointer hover:border-snl-blue"
-                    >
+                    <button type="button" id="plnBtn" onclick="toggleFuelSection('pln')" class="py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border cursor-pointer transition-all">
                         <i class="fas fa-plug-circle-xmark text-base"></i>
                         <span>PLN OFF</span>
                     </button>
-                    <button 
-                        type="button" 
-                        id="warmBtn" 
-                        onclick="toggleSection('warm')"
-                        class="py-3.5 px-3 rounded-xl border border-slate-300 dark:border-grafana-border bg-slate-50 dark:bg-grafana-bg text-slate-700 dark:text-grafana-text font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition-all cursor-pointer hover:border-snl-blue"
-                    >
+                    <button type="button" id="warmBtn" onclick="toggleFuelSection('warm')" class="py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border cursor-pointer transition-all">
                         <i class="fas fa-fire-alt text-base"></i>
                         <span>WARMING</span>
                     </button>
                 </div>
 
-                <!-- Section PLN OFF -->
-                <div id="plnSection" class="hidden mb-5">
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-grafana-bg border border-slate-200 dark:border-grafana-border space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 dark:text-grafana-muted mb-1.5">Load MDP (kW)</label>
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <input type="number" id="loadMDP1" placeholder="MDP 1" min="0" step="any" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                                <input type="number" id="loadMDP2" placeholder="MDP 2" min="0" step="any" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 dark:text-grafana-muted mb-1.5">Runtime (Jam : Menit)</label>
-                            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
-                                <input type="number" id="engineHourBefore" placeholder="Jam Awal" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                                <input type="number" id="engineMinBefore" placeholder="Min Awal" min="0" max="59" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                            </div>
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <input type="number" id="engineHourAfter" placeholder="Jam Akhir" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                                <input type="number" id="engineMinAfter" placeholder="Min Akhir" min="0" max="59" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                            </div>
-                        </div>
+                <div id="plnSection" class="hidden mb-5 p-4 rounded-xl bg-slate-50 dark:bg-grafana-bg border border-slate-200 dark:border-grafana-border space-y-3">
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-grafana-muted">Load MDP (kW)</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="number" id="loadMDP1" placeholder="MDP 1" min="0" step="any" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                        <input type="number" id="loadMDP2" placeholder="MDP 2" min="0" step="any" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                    </div>
+
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-grafana-muted pt-1">Runtime (Jam : Menit)</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="number" id="engineHourBefore" placeholder="Jam Awal" min="0" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                        <input type="number" id="engineMinBefore" placeholder="Min Awal" min="0" max="59" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="number" id="engineHourAfter" placeholder="Jam Akhir" min="0" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                        <input type="number" id="engineMinAfter" placeholder="Min Akhir" min="0" max="59" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
                     </div>
                 </div>
 
-                <!-- Section WARMING -->
-                <div id="warmSection" class="hidden mb-5">
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-grafana-bg border border-slate-200 dark:border-grafana-border">
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-grafana-muted mb-1.5">Durasi Pemanasan (Jam : Menit)</label>
-                        <div class="grid grid-cols-2 gap-2.5 mb-2.5">
-                            <input type="number" id="wh1" placeholder="Jam Awal" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                            <input type="number" id="wm1" placeholder="Min Awal" min="0" max="59" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <input type="number" id="wh2" placeholder="Jam Akhir" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                            <input type="number" id="wm2" placeholder="Min Akhir" min="0" max="59" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-grafana-border bg-white dark:bg-grafana-panel text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:border-snl-blue">
-                        </div>
+                <div id="warmSection" class="hidden mb-5 p-4 rounded-xl bg-slate-50 dark:bg-grafana-bg border border-slate-200 dark:border-grafana-border space-y-3">
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-grafana-muted">Durasi Pemanasan (Jam : Menit)</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="number" id="wh1" placeholder="Jam Awal" min="0" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                        <input type="number" id="wm1" placeholder="Min Awal" min="0" max="59" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="number" id="wh2" placeholder="Jam Akhir" min="0" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
+                        <input type="number" id="wm2" placeholder="Min Akhir" min="0" max="59" class="px-3 py-2 rounded-lg bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border font-mono text-sm">
                     </div>
                 </div>
 
-                <!-- Tombol Hitung -->
-                <div id="actionButtons" class="hidden">
-                    <button 
-                        type="button" 
-                        onclick="calculateFuel()"
-                        class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-snl-blue to-snl-red hover:opacity-95 text-white font-bold text-sm tracking-wide shadow-md transition-all active:scale-[0.98] cursor-pointer"
-                    >
+                <div id="fuelActionButtons" class="hidden">
+                    <button type="button" onclick="calculateFuel()" class="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-snl-blue to-snl-red hover:opacity-95 cursor-pointer">
                         <i class="fas fa-calculator mr-1.5"></i> HITUNG SEKARANG
                     </button>
                 </div>
 
-                <!-- Hasil Perhitungan BBM -->
-                <div id="result" class="hidden mt-5 p-5 rounded-xl bg-gradient-to-br from-snl-blue to-snl-red text-white text-center shadow-lg"></div>
+                <div id="fuelResult" class="hidden mt-5 p-5 rounded-xl text-white text-center bg-gradient-to-r from-snl-blue to-snl-red"></div>
             </div>
         </section>
 
-        <!-- Footer Terpadu -->
-        <footer class="mt-auto pt-8 pb-2 text-center">
-            <div class="border-t border-slate-200 dark:border-grafana-border/60 pt-4 text-xs text-slate-500 dark:text-grafana-muted flex flex-col sm:flex-row items-center justify-between gap-2">
-                <span>SNL Aceh Utility Dashboard &bull; Real-time NOC &amp; Power Tools</span>
-                <span class="font-black tracking-[0.2em] text-snl-blue dark:text-blue-400">
-                    BY SNL <span class="text-snl-red">ACEH</span>
-                </span>
-            </div>
+        <footer class="mt-8 pt-4 border-t border-slate-200 dark:border-grafana-border/60 text-center text-xs font-bold tracking-widest text-snl-blue dark:text-grafana-muted">
+            BY SNL <span class="text-snl-red">ACEH</span>
         </footer>
     </div>
 
-    <!-- Toast Notifikasi -->
+    <!-- Toast -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div id="toastBox" class="bg-white dark:bg-grafana-panel border border-grafana-green/50 text-slate-800 dark:text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium">
-            <i id="toastIcon" class="fas fa-circle-check text-grafana-green text-base"></i>
-            <span id="toastText">Berhasil!</span>
+        <div class="bg-white dark:bg-grafana-panel border border-grafana-green/50 text-slate-800 dark:text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+            <i class="fas fa-check text-grafana-green"></i>
+            <span id="toastText">Berhasil disalin!</span>
         </div>
     </div>
-
-    <!-- Hidden textarea untuk fallback clipboard -->
     <textarea id="copyHelper" class="sr-only" aria-hidden="true"></textarea>
 
-    <!-- Logika JavaScript -->
     <script>
-        // ======================== GLOBAL: TEMA & TOAST ========================
-        let toastTimer = null;
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const isDark = html.classList.toggle('dark');
-            updateThemeUI(isDark);
-            try {
-                localStorage.setItem('snl-dashboard-theme', isDark ? 'dark' : 'light');
-            } catch (e) {}
-        }
-
-        function updateThemeUI(isDark) {
-            const iconSun = document.getElementById('iconSun');
-            const iconMoon = document.getElementById('iconMoon');
-            const themeLabel = document.getElementById('themeLabel');
-
-            if (isDark) {
-                iconSun.classList.remove('hidden');
-                iconMoon.classList.add('hidden');
-                themeLabel.textContent = 'Terang';
-            } else {
-                iconSun.classList.add('hidden');
-                iconMoon.classList.remove('hidden');
-                themeLabel.textContent = 'Gelap';
-            }
-        }
-
-        function showToast(message, isError = false) {
-            const toast = document.getElementById('toast');
-            const toastBox = document.getElementById('toastBox');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastText = document.getElementById('toastText');
-
-            toastText.textContent = message;
-            if (isError) {
-                toastBox.className = 'bg-white dark:bg-grafana-panel border border-grafana-red/60 text-slate-800 dark:text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium';
-                toastIcon.className = 'fas fa-circle-exclamation text-grafana-red text-base';
-            } else {
-                toastBox.className = 'bg-white dark:bg-grafana-panel border border-grafana-green/50 text-slate-800 dark:text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium';
-                toastIcon.className = 'fas fa-circle-check text-grafana-green text-base';
-            }
-
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2600);
-        }
-
-        // ======================== NAVIGASI TAB ========================
-        function switchTab(tabName) {
-            const panelRain = document.getElementById('tabPanelRain');
-            const panelFuel = document.getElementById('tabPanelFuel');
-            const btnRain = document.getElementById('tabBtnRain');
-            const btnFuel = document.getElementById('tabBtnFuel');
-            const subtitle = document.getElementById('headerSubtitle');
-            const statusBadge = document.getElementById('statusBadge');
-
-            const activeClasses = "flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white dark:bg-grafana-bg text-slate-900 dark:text-white shadow-sm border border-slate-200 dark:border-grafana-border";
-            const inactiveClasses = "flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 dark:text-grafana-muted hover:text-slate-900 dark:hover:text-white border border-transparent";
-
-            if (tabName === 'rain') {
-                panelRain.classList.remove('hidden');
-                panelFuel.classList.add('hidden');
-                btnRain.className = activeClasses;
-                btnFuel.className = inactiveClasses;
-                btnRain.setAttribute('aria-selected', 'true');
-                btnFuel.setAttribute('aria-selected', 'false');
-                subtitle.textContent = 'Monitoring Penurunan Traffic Antena Satelit';
-                statusBadge.classList.remove('hidden');
-            } else {
-                panelFuel.classList.remove('hidden');
-                panelRain.classList.add('hidden');
-                btnFuel.className = activeClasses;
-                btnRain.className = inactiveClasses;
-                btnFuel.setAttribute('aria-selected', 'true');
-                btnRain.setAttribute('aria-selected', 'false');
-                subtitle.textContent = 'Kalkulator Estimasi Pemakaian & Sisa BBM Genset';
-                statusBadge.classList.add('hidden');
-            }
-        }
-
-        // ======================== TAB 1: IMPACT RAIN FADE ========================
+        let currentTab = 'rainfade';
         let conversionFactor = 1000;
-        let latestReport = '';
+        let toastTimer = null;
+        let latestRainfadeReport = '';
+        let activeFuelSection = null;
 
         const elValBefore = document.getElementById('valBefore');
         const elUnitBefore = document.getElementById('unitBefore');
@@ -660,96 +405,110 @@
         const elBarDuringLabel = document.getElementById('barDuringLabel');
         const elBarDropText = document.getElementById('barDropText');
 
-        function formatNumber(num, maxDecimals = 2) {
-            if (!Number.isFinite(num)) return '0';
-            return num.toLocaleString('id-ID', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: maxDecimals
-            });
+        const gensetData = {
+            default: { capacityKVA: 0, capacityKW: 0, table: {} },
+            cummins300: { capacityKVA: 300, capacityKW: 240, table: { 0: 6, 25: 14.32, 50: 28.65, 75: 42.97, 100: 57.3 } },
+            previous: { capacityKVA: 350, capacityKW: 280, table: { 0: 7, 25: 17.62, 50: 35.25, 75: 52.87, 100: 70.5 } },
+            cummins400: { capacityKVA: 400, capacityKW: 320, table: { 0: 8, 25: 18, 50: 36, 75: 54, 100: 72 } },
+            cummins500: { capacityKVA: 500, capacityKW: 400, table: { 0: 10, 25: 22.5, 50: 45, 75: 67.5, 100: 90 } },
+            cummins750: { capacityKVA: 750, capacityKW: 600, table: { 0: 22, 5: 26, 25: 50, 50: 92, 75: 135, 100: 180 } }
+        };
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            updateThemeUI(isDark);
+            try { localStorage.setItem('snl-theme', isDark ? 'dark' : 'light'); } catch (e) {}
         }
 
-        function toMbps(val, unit) {
-            return unit === 'Gbps' ? val * conversionFactor : val;
+        function updateThemeUI(isDark) {
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            icon.className = isDark ? 'fas fa-sun text-amber-400' : 'fas fa-moon text-slate-600';
+            label.textContent = isDark ? 'Terang' : 'Gelap';
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const isRain = tab === 'rainfade';
+
+            document.getElementById('panelRainfade').classList.toggle('hidden', !isRain);
+            document.getElementById('panelFuel').classList.toggle('hidden', isRain);
+
+            document.getElementById('tabRainfade').className = isRain
+                ? 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-grafana-panelHover text-slate-900 dark:text-white shadow-sm cursor-pointer'
+                : 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-grafana-muted hover:text-slate-900 dark:hover:text-white cursor-pointer';
+
+            document.getElementById('tabFuel').className = !isRain
+                ? 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-grafana-panelHover text-slate-900 dark:text-white shadow-sm cursor-pointer'
+                : 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-grafana-muted hover:text-slate-900 dark:hover:text-white cursor-pointer';
+
+            document.getElementById('headerIcon').className = isRain ? 'fas fa-satellite-dish text-lg' : 'fas fa-gas-pump text-lg';
+            document.getElementById('headerSubtitle').textContent = isRain
+                ? 'Monitoring Penurunan Traffic Antena Satelit'
+                : 'Kalkulator Konsumsi & Sisa BBM Genset';
+
+            if (isRain) calculateRainfade();
+            else setStatusBadge('idle', 'FuelCalc Pro');
+        }
+
+        function formatNumber(num, maxDecimals = 2) {
+            if (!Number.isFinite(num)) return '0';
+            return num.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: maxDecimals });
         }
 
         function setConversion(factor) {
             conversionFactor = factor;
-            
-            if (factor === 1000) {
-                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer";
-                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted cursor-pointer";
-                elConversionLabel.textContent = "Basis 1000";
-            } else {
-                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer";
-                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted cursor-pointer";
-                elConversionLabel.textContent = "Basis 1024";
-            }
-
-            calculateRainFade();
+            const isDec = factor === 1000;
+            elBtnDecimal.className = isDec
+                ? 'px-3 py-2 rounded-lg text-xs font-medium border text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer'
+                : 'px-3 py-2 rounded-lg text-xs font-medium border text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted cursor-pointer';
+            elBtnBinary.className = !isDec
+                ? 'px-3 py-2 rounded-lg text-xs font-medium border text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer'
+                : 'px-3 py-2 rounded-lg text-xs font-medium border text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted cursor-pointer';
+            elConversionLabel.textContent = `Basis ${factor}`;
+            calculateRainfade();
         }
 
-        function updateStatusBadge(type, label) {
+        function setStatusBadge(type, label) {
             const styles = {
-                idle: {
-                    badge: 'bg-slate-200/80 dark:bg-grafana-panelHover text-slate-600 dark:text-grafana-muted border-slate-300 dark:border-grafana-border',
-                    dot: 'bg-slate-400',
-                    text: 'text-slate-600 dark:text-grafana-muted',
-                    accent: 'bg-slate-400'
-                },
-                ok: {
-                    badge: 'bg-emerald-500/15 text-emerald-700 dark:text-grafana-green border-emerald-500/30',
-                    dot: 'bg-emerald-500 dark:bg-grafana-green',
-                    text: 'text-emerald-600 dark:text-grafana-green',
-                    accent: 'bg-grafana-green'
-                },
-                warn: {
-                    badge: 'bg-amber-500/15 text-amber-700 dark:text-grafana-orange border-amber-500/30',
-                    dot: 'bg-amber-500 dark:bg-grafana-orange animate-pulse',
-                    text: 'text-amber-600 dark:text-grafana-orange',
-                    accent: 'bg-grafana-orange'
-                },
-                high: {
-                    badge: 'bg-rose-500/15 text-rose-700 dark:text-grafana-red border-rose-500/30',
-                    dot: 'bg-rose-500 dark:bg-grafana-red animate-pulse',
-                    text: 'text-rose-600 dark:text-grafana-red',
-                    accent: 'bg-grafana-red'
-                }
+                idle: { badge: 'bg-slate-200/80 dark:bg-grafana-panelHover text-slate-600 dark:text-grafana-muted border-slate-300 dark:border-grafana-border', dot: 'bg-slate-400', text: 'text-slate-400', accent: 'bg-slate-400' },
+                ok: { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-grafana-green border-emerald-500/30', dot: 'bg-emerald-500', text: 'text-emerald-600 dark:text-grafana-green', accent: 'bg-grafana-green' },
+                warn: { badge: 'bg-amber-500/15 text-amber-700 dark:text-grafana-orange border-amber-500/30', dot: 'bg-amber-500 animate-pulse', text: 'text-amber-600 dark:text-grafana-orange', accent: 'bg-grafana-orange' },
+                high: { badge: 'bg-rose-500/15 text-rose-700 dark:text-grafana-red border-rose-500/30', dot: 'bg-rose-500 animate-pulse', text: 'text-rose-600 dark:text-grafana-red', accent: 'bg-grafana-red' }
             };
-
             const s = styles[type] || styles.idle;
             elStatusBadge.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border ${s.badge}`;
             elStatusDot.className = `w-2 h-2 rounded-full ${s.dot}`;
             elStatusText.textContent = label;
-
-            elResImpact.className = `text-5xl sm:text-6xl font-mono font-bold tracking-tight ${s.text}`;
-            elImpactAccent.className = `absolute top-0 left-0 right-0 h-1 ${s.accent}`;
+            if (currentTab === 'rainfade') {
+                elResImpact.className = `text-5xl sm:text-6xl font-mono font-bold tracking-tight ${s.text}`;
+                elImpactAccent.className = `absolute top-0 left-0 right-0 h-1 ${s.accent}`;
+            }
         }
 
-        function calculateRainFade() {
+        function calculateRainfade() {
             const rawBefore = parseFloat(elValBefore.value);
             const rawDuring = parseFloat(elValDuring.value);
-
             const beforeVal = Number.isFinite(rawBefore) && rawBefore > 0 ? rawBefore : 0;
             const duringVal = Number.isFinite(rawDuring) && rawDuring >= 0 ? rawDuring : 0;
 
-            const beforeMbps = toMbps(beforeVal, elUnitBefore.value);
-            const duringMbps = toMbps(duringVal, elUnitDuring.value);
+            const beforeMbps = elUnitBefore.value === 'Gbps' ? beforeVal * conversionFactor : beforeVal;
+            const duringMbps = elUnitDuring.value === 'Gbps' ? duringVal * conversionFactor : duringVal;
 
             if (beforeMbps <= 0) {
                 elResImpact.textContent = '0%';
                 elResRemaining.textContent = '0%';
                 elResDropMbps.textContent = '0';
                 elResDropGbps.textContent = '0';
-                elResMessage.textContent = 'Masukkan nilai baseline (Sebelum Hujan) lebih besar dari 0.';
-                updateStatusBadge('idle', 'Menunggu Input');
-
+                elResMessage.textContent = 'Masukkan nilai Sebelum Hujan dan Saat Hujan untuk menghitung impact.';
+                setStatusBadge('idle', 'Menunggu Input');
                 elBarBefore.style.width = '0%';
                 elBarDuring.style.width = '0%';
                 elBarDropOverlay.style.width = '0%';
                 elBarDropText.textContent = '';
                 elBarBeforeLabel.textContent = '0 Mb/s (0%)';
                 elBarDuringLabel.textContent = '0 Mb/s (0%)';
-                latestReport = '';
+                latestRainfadeReport = '';
                 return;
             }
 
@@ -764,137 +523,97 @@
             elResDropGbps.textContent = formatNumber(dropGbps, 3);
 
             if (impactPct <= 10) {
-                updateStatusBadge('ok', 'Impact Rendah');
-                elResMessage.textContent = 'Penurunan traffic masih dalam batas wajar / fluktuasi normal.';
+                setStatusBadge('ok', 'Impact Rendah');
+                elResMessage.textContent = 'Penurunan traffic masih dalam batas wajar.';
             } else if (impactPct <= 30) {
-                updateStatusBadge('warn', 'Impact Sedang');
-                elResMessage.textContent = 'Terjadi atenuasi sedang akibat hujan; pantau ACM/MODCOD & SNR.';
+                setStatusBadge('warn', 'Impact Sedang');
+                elResMessage.textContent = 'Terjadi atenuasi sedang; pantau ACM/MODCOD & SNR.';
             } else {
-                updateStatusBadge('high', 'Impact Tinggi');
-                elResMessage.textContent = 'Traffic mengalami degradasi signifikan saat hujan dibanding baseline.';
+                setStatusBadge('high', 'Impact Tinggi');
+                elResMessage.textContent = 'Traffic mengalami degradasi signifikan saat hujan.';
             }
 
             const maxScale = Math.max(beforeMbps, duringMbps);
-            const beforeWidth = (beforeMbps / maxScale) * 100;
             const duringRatio = Math.min(100, Math.max(0, (duringMbps / beforeMbps) * 100));
             const dropRatio = Math.max(0, 100 - duringRatio);
 
-            elBarBefore.style.width = `${beforeWidth}%`;
+            elBarBefore.style.width = `${(beforeMbps / maxScale) * 100}%`;
             elBarDuring.style.width = `${duringRatio}%`;
             elBarDropOverlay.style.width = `${dropRatio}%`;
             elBarDropText.textContent = dropRatio >= 12 ? `${impactPct >= 0 ? '-' : '+'}${formatNumber(Math.abs(impactPct), 1)}%` : '';
-
             elBarBeforeLabel.textContent = `${formatNumber(beforeMbps, 2)} Mb/s (100%)`;
-            elBarDuringLabel.textContent = `${formatNumber(duringMbps, 2)} Mb/s (${formatNumber((duringMbps / beforeMbps) * 100, 2)}%)`;
+            elBarDuringLabel.textContent = `${formatNumber(duringMbps, 2)} Mb/s (${formatNumber(duringRatio, 2)}%)`;
 
-            latestReport = [
+            latestRainfadeReport = [
                 'Laporan Impact Rain Fade Satelit',
                 `- Sebelum Hujan: ${formatNumber(beforeVal, 3)} ${elUnitBefore.value} (${formatNumber(beforeMbps, 2)} Mb/s)`,
                 `- Saat Hujan: ${formatNumber(duringVal, 3)} ${elUnitDuring.value} (${formatNumber(duringMbps, 2)} Mb/s)`,
-                `- Impact / Drop: ${formatNumber(impactPct, 2)}% (${formatNumber(dropMbps, 2)} Mb/s / ${formatNumber(dropGbps, 3)} Gb/s)`,
-                `- Traffic Bertahan: ${formatNumber(remainingPct, 2)}%`,
-                `- Basis Konversi: ${conversionFactor}`
+                `- Impact: ${formatNumber(impactPct, 2)}% (${formatNumber(dropMbps, 2)} Mb/s / ${formatNumber(dropGbps, 3)} Gb/s)`,
+                `- Bertahan: ${formatNumber(remainingPct, 2)}% (Basis ${conversionFactor})`
             ].join('\n');
         }
 
-        function resetCalculator() {
-            elValBefore.value = '1';
+        function resetRainfade() {
+            elValBefore.value = '';
             elUnitBefore.value = 'Gbps';
-            elValDuring.value = '589';
+            elValDuring.value = '';
             elUnitDuring.value = 'Mbps';
             setConversion(1000);
-            showToast('Nilai dikembalikan ke default.');
+            showToast('Input Rain Fade dikosongkan.');
         }
-
-        function copyReport() {
-            if (!latestReport) calculateRainFade();
-            const helper = document.getElementById('copyHelper');
-            helper.value = latestReport;
-            helper.select();
-            try {
-                document.execCommand('copy');
-                showToast('Ringkasan laporan berhasil disalin!');
-            } catch (e) {
-                showToast('Gagal menyalin laporan.', true);
-            }
-        }
-
-        // ======================== TAB 2: FUELCALC PRO ========================
-        const gensetData = {
-            "default": { capacityKVA: 0, capacityKW: 0, table: {} },
-            "cummins300": { capacityKVA: 300, capacityKW: 240, table: { 0: 6, 25: 14.32, 50: 28.65, 75: 42.97, 100: 57.3 } },
-            "previous": { capacityKVA: 350, capacityKW: 280, table: { 0: 7, 25: 17.62, 50: 35.25, 75: 52.87, 100: 70.5 } },
-            "cummins400": { capacityKVA: 400, capacityKW: 320, table: { 0: 8, 25: 18, 50: 36, 75: 54, 100: 72 } },
-            "cummins500": { capacityKVA: 500, capacityKW: 400, table: { 0: 10, 25: 22.5, 50: 45, 75: 67.5, 100: 90 } },
-            "cummins750": { capacityKVA: 750, capacityKW: 600, table: { 0: 22, 5: 26, 25: 50, 50: 92, 75: 135, 100: 180 } }
-        };
-
-        let activeSection = null;
 
         function updateSpecs() {
-            const type = document.getElementById("gensetType").value;
+            const type = document.getElementById('gensetType').value;
             const specs = gensetData[type];
-            const chip = document.getElementById("gensetSpecs");
-            if (type !== "default") {
-                chip.innerHTML = `<i class="fas fa-info-circle mr-1.5"></i> ${specs.capacityKVA} kVA / ${specs.capacityKW} kW | Full Load: ${specs.table[100]} L/H`;
-                chip.classList.remove("hidden");
+            const chip = document.getElementById('gensetSpecs');
+            if (type !== 'default') {
+                chip.innerHTML = `<i class="fas fa-info-circle mr-1"></i> ${specs.capacityKVA} kVA / ${specs.capacityKW} kW | Full Load: ${specs.table[100]} L/H`;
+                chip.classList.remove('hidden');
             } else {
-                chip.classList.add("hidden");
+                chip.classList.add('hidden');
             }
         }
 
-        function toggleSection(section) {
-            const plnSection = document.getElementById("plnSection");
-            const warmSection = document.getElementById("warmSection");
-            const plnBtn = document.getElementById("plnBtn");
-            const warmBtn = document.getElementById("warmBtn");
-            const actionButtons = document.getElementById("actionButtons");
-            const resultBox = document.getElementById("result");
+        function toggleFuelSection(section) {
+            document.getElementById('plnSection').classList.add('hidden');
+            document.getElementById('warmSection').classList.add('hidden');
+            document.getElementById('plnBtn').className = 'py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border cursor-pointer transition-all';
+            document.getElementById('warmBtn').className = 'py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border cursor-pointer transition-all';
+            document.getElementById('fuelResult').classList.add('hidden');
 
-            const baseBtnClass = "py-3.5 px-3 rounded-xl border border-slate-300 dark:border-grafana-border bg-slate-50 dark:bg-grafana-bg text-slate-700 dark:text-grafana-text font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition-all cursor-pointer hover:border-snl-blue";
-            const activeBtnClass = "py-3.5 px-3 rounded-xl border border-snl-blue bg-snl-blue text-white font-bold text-xs sm:text-sm flex flex-col items-center gap-1.5 transition-all cursor-pointer shadow-md";
-
-            plnSection.classList.add("hidden");
-            warmSection.classList.add("hidden");
-            plnBtn.className = baseBtnClass;
-            warmBtn.className = baseBtnClass;
-            resultBox.classList.add("hidden");
-
-            if (activeSection !== section) {
-                document.getElementById(`${section}Section`).classList.remove("hidden");
-                document.getElementById(`${section}Btn`).className = activeBtnClass;
-                actionButtons.classList.remove("hidden");
-                activeSection = section;
+            if (activeFuelSection !== section) {
+                document.getElementById(`${section}Section`).classList.remove('hidden');
+                document.getElementById(`${section}Btn`).className = 'py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-snl-blue text-white border border-snl-blue cursor-pointer transition-all';
+                document.getElementById('fuelActionButtons').classList.remove('hidden');
+                activeFuelSection = section;
             } else {
-                actionButtons.classList.add("hidden");
-                activeSection = null;
+                document.getElementById('fuelActionButtons').classList.add('hidden');
+                activeFuelSection = null;
             }
         }
 
         function calculateFuel() {
-            const type = document.getElementById("gensetType").value;
-            const totalFuel = parseFloat(document.getElementById("totalFuel").value) || 0;
-            
-            if (type === "default" || totalFuel <= 0) {
-                showToast("Pilih tipe genset dan isi total BBM!", true);
+            const type = document.getElementById('gensetType').value;
+            const totalFuel = parseFloat(document.getElementById('totalFuel').value) || 0;
+            if (type === 'default' || totalFuel <= 0) {
+                alert('Pilih tipe genset dan isi total BBM!');
                 return;
             }
-            
+
             const specs = gensetData[type];
             let totalCons = 0;
             let durMinutes = 0;
-            let loadInfo = "Warming (No Load)";
+            let loadInfo = 'Warming (No Load)';
 
-            if (activeSection === "pln") {
-                const h1 = parseFloat(document.getElementById("engineHourBefore").value) || 0;
-                const m1 = parseFloat(document.getElementById("engineMinBefore").value) || 0;
-                const h2 = parseFloat(document.getElementById("engineHourAfter").value) || 0;
-                const m2 = parseFloat(document.getElementById("engineMinAfter").value) || 0;
+            if (activeFuelSection === 'pln') {
+                const h1 = parseFloat(document.getElementById('engineHourBefore').value) || 0;
+                const m1 = parseFloat(document.getElementById('engineMinBefore').value) || 0;
+                const h2 = parseFloat(document.getElementById('engineHourAfter').value) || 0;
+                const m2 = parseFloat(document.getElementById('engineMinAfter').value) || 0;
                 durMinutes = (h2 * 60 + m2) - (h1 * 60 + m1);
-                
-                const load = (parseFloat(document.getElementById("loadMDP1").value) || 0) + (parseFloat(document.getElementById("loadMDP2").value) || 0);
-                const rawLoadPerc = (load / specs.capacityKW) * 100;
-                const loadPerc = Math.max(0, rawLoadPerc);
+
+                const load = (parseFloat(document.getElementById('loadMDP1').value) || 0) + (parseFloat(document.getElementById('loadMDP2').value) || 0);
+                const loadPerc = Math.max(0, (load / specs.capacityKW) * 100);
                 loadInfo = `Beban: ${load.toFixed(1)} kW (${loadPerc.toFixed(1)}%)`;
 
                 const points = Object.keys(specs.table).map(Number).sort((a, b) => a - b);
@@ -913,49 +632,92 @@
                 }
                 totalCons = consPerHour * (durMinutes / 60);
             } else {
-                const wh1 = parseFloat(document.getElementById("wh1").value) || 0;
-                const wm1 = parseFloat(document.getElementById("wm1").value) || 0;
-                const wh2 = parseFloat(document.getElementById("wh2").value) || 0;
-                const wm2 = parseFloat(document.getElementById("wm2").value) || 0;
+                const wh1 = parseFloat(document.getElementById('wh1').value) || 0;
+                const wm1 = parseFloat(document.getElementById('wm1').value) || 0;
+                const wh2 = parseFloat(document.getElementById('wh2').value) || 0;
+                const wm2 = parseFloat(document.getElementById('wm2').value) || 0;
                 durMinutes = (wh2 * 60 + wm2) - (wh1 * 60 + wm1);
                 totalCons = (specs.table[0] || (specs.table[100] * 0.1)) * (durMinutes / 60);
             }
 
             if (durMinutes <= 0) {
-                showToast("Waktu selesai harus lebih besar dari waktu awal!", true);
+                alert('Waktu selesai harus lebih besar dari waktu awal!');
                 return;
             }
 
             const remainingFuel = Math.max(0, totalFuel - totalCons);
-            const resDiv = document.getElementById("result");
+            const resDiv = document.getElementById('fuelResult');
             resDiv.classList.remove('hidden');
             resDiv.innerHTML = `
-                <div class="text-xs font-semibold tracking-wider uppercase opacity-90">ESTIMASI SISA BBM</div>
-                <div class="text-3xl sm:text-4xl font-mono font-extrabold my-1.5">${remainingFuel.toFixed(2)} Liter</div>
-                <div class="text-xs opacity-90 border-t border-white/25 pt-2.5 mt-2.5 font-mono leading-relaxed">
-                    Pemakaian: ${totalCons.toFixed(2)} L | Durasi: ${durMinutes} Menit<br>
-                    ${loadInfo}
+                <div class="text-xs uppercase opacity-90">Estimasi Sisa BBM</div>
+                <div class="text-3xl font-mono font-extrabold my-1">${remainingFuel.toFixed(2)} Liter</div>
+                <div class="text-xs opacity-90 border-t border-white/20 pt-2.5 mt-2.5">
+                    Pemakaian: ${totalCons.toFixed(2)} L | Durasi: ${durMinutes} Menit<br>${loadInfo}
                 </div>
             `;
         }
 
-        // ======================== INISIALISASI ========================
+        function resetFuel() {
+            document.getElementById('gensetType').value = 'default';
+            document.getElementById('totalFuel').value = '';
+            ['loadMDP1', 'loadMDP2', 'engineHourBefore', 'engineMinBefore', 'engineHourAfter', 'engineMinAfter', 'wh1', 'wm1', 'wh2', 'wm2']
+                .forEach(id => { document.getElementById(id).value = ''; });
+            updateSpecs();
+            activeFuelSection = null;
+            document.getElementById('plnSection').classList.add('hidden');
+            document.getElementById('warmSection').classList.add('hidden');
+            document.getElementById('fuelActionButtons').classList.add('hidden');
+            document.getElementById('fuelResult').classList.add('hidden');
+            document.getElementById('plnBtn').className = 'py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border cursor-pointer transition-all';
+            document.getElementById('warmBtn').className = 'py-3.5 px-4 rounded-xl font-bold text-xs flex flex-col items-center gap-1 bg-slate-100 dark:bg-grafana-bg border border-slate-300 dark:border-grafana-border cursor-pointer transition-all';
+            showToast('Form FuelCalc Pro direset.');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        async function copyRainfadeReport() {
+            if (!latestRainfadeReport) {
+                showToast('Isi data traffic dulu sebelum menyalin.');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(latestRainfadeReport);
+                showToast('Laporan Rain Fade disalin!');
+            } catch (e) {
+                const helper = document.getElementById('copyHelper');
+                helper.value = latestRainfadeReport;
+                helper.select();
+                document.execCommand('copy');
+                showToast('Laporan Rain Fade disalin!');
+            }
+        }
+
         (() => {
             let isDark = true;
             try {
-                const saved = localStorage.getItem('snl-dashboard-theme');
+                const saved = localStorage.getItem('snl-theme');
                 if (saved === 'light') isDark = false;
             } catch (e) {}
             document.documentElement.classList.toggle('dark', isDark);
             updateThemeUI(isDark);
         })();
 
-        [elValBefore, elUnitBefore, elValDuring, elUnitDuring].forEach((el) => {
-            el.addEventListener('input', calculateRainFade);
-            el.addEventListener('change', calculateRainFade);
+        [elValBefore, elUnitBefore, elValDuring, elUnitDuring].forEach(el => {
+            el.addEventListener('input', calculateRainfade);
+            el.addEventListener('change', calculateRainfade);
         });
 
-        calculateRainFade();
+        calculateRainfade();
     </script>
 </body>
 </html>
