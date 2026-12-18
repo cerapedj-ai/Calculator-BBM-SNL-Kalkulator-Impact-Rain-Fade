@@ -76,7 +76,7 @@
                             </span>
                         </div>
                         <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-grafana-muted">
-                            Kalkulator Rain Fade Traffic &amp; BBM Genset
+                            Monitoring Penurunan Traffic Antena Satelit
                         </p>
                     </div>
                 </div>
@@ -182,10 +182,10 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-grafana-border">
-                        <button type="button" onclick="resetRainfade()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text cursor-pointer">
+                        <button type="button" onclick="resetCalculator()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text cursor-pointer">
                             <i class="fas fa-rotate-left"></i> Reset
                         </button>
-                        <button type="button" onclick="copyRainfadeReport()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-blue hover:bg-blue-500 text-sm font-semibold text-white cursor-pointer">
+                        <button type="button" onclick="copyReport()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-blue hover:bg-blue-500 text-sm font-semibold text-white cursor-pointer">
                             <i class="fas fa-copy"></i> Salin Laporan
                         </button>
                     </div>
@@ -204,7 +204,7 @@
                     <div class="sm:col-span-2 bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 relative overflow-hidden">
                         <div id="impactAccent" class="absolute top-0 left-0 right-0 h-1 bg-slate-400"></div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Persentase Impact</span>
+                            <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Persentase Impact (Penurunan)</span>
                             <span id="conversionLabel" class="text-[10px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Basis 1000</span>
                         </div>
                         <div class="my-3">
@@ -367,7 +367,7 @@
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-white dark:bg-grafana-panel border border-grafana-green/50 text-slate-800 dark:text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium">
             <i class="fas fa-check text-grafana-green"></i>
-            <span id="toastText">Berhasil disalin!</span>
+            <span id="toastText">Ringkasan laporan berhasil disalin!</span>
         </div>
     </div>
     <textarea id="copyHelper" class="sr-only" aria-hidden="true"></textarea>
@@ -376,7 +376,6 @@
         let currentTab = 'rainfade';
         let conversionFactor = 1000;
         let toastTimer = null;
-        let latestRainfadeReport = '';
         let activeFuelSection = null;
 
         const elValBefore = document.getElementById('valBefore');
@@ -508,7 +507,6 @@
                 elBarDropText.textContent = '';
                 elBarBeforeLabel.textContent = '0 Mb/s (0%)';
                 elBarDuringLabel.textContent = '0 Mb/s (0%)';
-                latestRainfadeReport = '';
                 return;
             }
 
@@ -543,23 +541,59 @@
             elBarDropText.textContent = dropRatio >= 12 ? `${impactPct >= 0 ? '-' : '+'}${formatNumber(Math.abs(impactPct), 1)}%` : '';
             elBarBeforeLabel.textContent = `${formatNumber(beforeMbps, 2)} Mb/s (100%)`;
             elBarDuringLabel.textContent = `${formatNumber(duringMbps, 2)} Mb/s (${formatNumber(duringRatio, 2)}%)`;
-
-            latestRainfadeReport = [
-                'Laporan Impact Rain Fade Satelit',
-                `- Sebelum Hujan: ${formatNumber(beforeVal, 3)} ${elUnitBefore.value} (${formatNumber(beforeMbps, 2)} Mb/s)`,
-                `- Saat Hujan: ${formatNumber(duringVal, 3)} ${elUnitDuring.value} (${formatNumber(duringMbps, 2)} Mb/s)`,
-                `- Impact: ${formatNumber(impactPct, 2)}% (${formatNumber(dropMbps, 2)} Mb/s / ${formatNumber(dropGbps, 3)} Gb/s)`,
-                `- Bertahan: ${formatNumber(remainingPct, 2)}% (Basis ${conversionFactor})`
-            ].join('\n');
         }
 
-        function resetRainfade() {
+        function resetCalculator() {
             elValBefore.value = '';
             elUnitBefore.value = 'Gbps';
             elValDuring.value = '';
             elUnitDuring.value = 'Mbps';
             setConversion(1000);
             showToast('Input Rain Fade dikosongkan.');
+        }
+
+        function copyReport() {
+            const beforeVal = parseFloat(elValBefore.value) || 0;
+            const duringVal = parseFloat(elValDuring.value) || 0;
+            const beforeMbps = elUnitBefore.value === 'Gbps' ? beforeVal * conversionFactor : beforeVal;
+            const duringMbps = elUnitDuring.value === 'Gbps' ? duringVal * conversionFactor : duringVal;
+            const dropMbps = beforeMbps - duringMbps;
+            const dropGbps = beforeMbps > 0 ? dropMbps / conversionFactor : 0;
+            const impactPct = beforeMbps > 0 ? (dropMbps / beforeMbps) * 100 : 0;
+            const remainingPct = beforeMbps > 0 ? Math.max(0, 100 - impactPct) : 0;
+
+            const statusLabel = impactPct <= 10
+                ? 'Impact Rendah'
+                : impactPct <= 30
+                    ? 'Impact Sedang'
+                    : 'Impact Tinggi';
+
+            const text = [
+                'Laporan Rain Fade Impact',
+                `- Sebelum Hujan: ${formatNumber(beforeVal, 3)} ${elUnitBefore.value === 'Gbps' ? 'Gb/s' : 'Mb/s'}`,
+                `- Saat Hujan: ${formatNumber(duringVal, 3)} ${elUnitDuring.value === 'Gbps' ? 'Gb/s' : 'Mb/s'}`,
+                `- Basis Konversi: ${conversionFactor}`,
+                `- Impact (Penurunan): ${formatNumber(impactPct, 1)}%`,
+                `- Traffic Bertahan: ${formatNumber(remainingPct, 1)}%`,
+                `- Kapasitas Hilang: ${formatNumber(dropMbps, 0)} Mb/s (${formatNumber(dropGbps, 3)} Gb/s)`,
+                `- Status: ${statusLabel}`
+            ].join('\n');
+
+            const helper = document.getElementById('copyHelper');
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Ringkasan laporan berhasil disalin!'))
+                    .catch(() => fallbackCopy(text, helper));
+            } else {
+                fallbackCopy(text, helper);
+            }
+        }
+
+        function fallbackCopy(text, helper) {
+            helper.value = text;
+            helper.select();
+            document.execCommand('copy');
+            showToast('Ringkasan laporan berhasil disalin!');
         }
 
         function updateSpecs() {
@@ -683,23 +717,6 @@
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 2500);
-        }
-
-        async function copyRainfadeReport() {
-            if (!latestRainfadeReport) {
-                showToast('Isi data traffic dulu sebelum menyalin.');
-                return;
-            }
-            try {
-                await navigator.clipboard.writeText(latestRainfadeReport);
-                showToast('Laporan Rain Fade disalin!');
-            } catch (e) {
-                const helper = document.getElementById('copyHelper');
-                helper.value = latestRainfadeReport;
-                helper.select();
-                document.execCommand('copy');
-                showToast('Laporan Rain Fade disalin!');
-            }
         }
 
         (() => {
